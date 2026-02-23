@@ -45,6 +45,9 @@
     "sql-formatter": "^15.7.2",
     "terser": "^5.46.0"
   },
+  "overrides": {
+    "minimatch": "^10.2.1"
+  },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
     "@tailwindcss/vite": "^4.2.1",
