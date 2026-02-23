@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-base: #0A0A0B;
+  --color-surface: #111113;
+  --color-elevated: #1A1A1E;
+  --color-border: #2A2A2E;
+  --color-border-subtle: #1F1F23;
+  --color-text-primary: #EDEDEF;
+  --color-text-secondary: #8B8B8D;
+  --color-text-tertiary: #5C5C5E;
+  --color-accent: #5B5BD6;
+  --color-accent-hover: #6E6EDE;
+  --color-accent-muted: rgba(91, 91, 214, 0.15);
+  --color-error: #E5484D;
+  --color-success: #30A46C;
+  --color-warning: #F5A623;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: 3px;
+}
+
+::selection {
+  background-color: var(--color-accent-muted);
+  color: var(--color-text-primary);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+input, textarea, select, button {
+  font-family: inherit;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+}
