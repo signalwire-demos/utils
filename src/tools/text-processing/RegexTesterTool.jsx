@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import CodeEditor from '../../components/shared/CodeEditor'
 import CopyButton from '../../components/shared/CopyButton'
 
@@ -6,8 +6,6 @@ export default function RegexTesterTool() {
   const [pattern, setPattern] = useState('')
   const [flags, setFlags] = useState({ g: true, i: false, m: false, s: false })
   const [testString, setTestString] = useState('')
-  const [error, setError] = useState(null)
-
   const flagString = useMemo(() => {
     return Object.entries(flags)
       .filter(([, v]) => v)
@@ -15,13 +13,12 @@ export default function RegexTesterTool() {
       .join('')
   }, [flags])
 
-  const { matches, regex } = useMemo(() => {
+  const { matches, error } = useMemo(() => {
     if (!pattern || !testString) {
-      return { matches: [], regex: null }
+      return { matches: [], error: null }
     }
 
     try {
-      setError(null)
       const re = new RegExp(pattern, flagString)
       const results = []
 
@@ -54,10 +51,9 @@ export default function RegexTesterTool() {
         }
       }
 
-      return { matches: results, regex: re }
+      return { matches: results, error: null }
     } catch (err) {
-      setError(err.message)
-      return { matches: [], regex: null }
+      return { matches: [], error: err.message }
     }
   }, [pattern, testString, flagString])
 

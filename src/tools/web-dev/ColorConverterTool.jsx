@@ -117,7 +117,7 @@ function rgbToHsb(r, g, b) {
   }
 }
 
-function hsbToRgb(h, s, b) {
+function _hsbToRgb(h, s, b) {
   h /= 360
   s /= 100
   b /= 100

@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import { diffLines, diffWords, diffChars } from 'diff'
 import CodeEditor from '../../components/shared/CodeEditor'
 import ToggleGroup from '../../components/shared/ToggleGroup'

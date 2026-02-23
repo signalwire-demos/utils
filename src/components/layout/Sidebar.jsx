@@ -1,16 +1,14 @@
 import { useState } from 'react'
-import { NavLink, useNavigate } from 'react-router'
+import { NavLink } from 'react-router'
 import { Search, ChevronDown, ChevronRight, PanelLeftClose, PanelLeft } from 'lucide-react'
 import categories from '../../data/categories'
-import tools, { getToolsByCategory, searchTools } from '../../data/toolRegistry'
+import { getToolsByCategory, searchTools } from '../../data/toolRegistry'
 
 export default function Sidebar({ collapsed, onToggle }) {
   const [query, setQuery] = useState('')
   const [expandedCategories, setExpandedCategories] = useState(
     Object.fromEntries(categories.map(c => [c.id, true]))
   )
-  const navigate = useNavigate()
-
   const filteredTools = query ? searchTools(query) : null
 
   const toggleCategory = (id) => {

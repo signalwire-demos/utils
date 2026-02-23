@@ -81,7 +81,7 @@ function unescapeXml(str) {
 }
 
 function escapeCStyle(str) {
-  return str.replace(/[\\\"\n\t\r\0\b\f]/g, ch => cEscapeMap[ch] || ch)
+  return str.replace(/[\\"\n\t\r\0\b\f]/g, ch => cEscapeMap[ch] || ch)
 }
 
 function unescapeCStyle(str) {

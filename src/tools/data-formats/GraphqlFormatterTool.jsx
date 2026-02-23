@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 import useToolState from '../../hooks/useToolState'
 import InputOutput from '../../components/shared/InputOutput'
 
@@ -144,7 +144,7 @@ function tokenize(source) {
     // Names / keywords / numbers
     if (/[a-zA-Z_0-9]/.test(ch) || ch === '-') {
       let word = ''
-      while (i < len && /[a-zA-Z_0-9.\-]/.test(source[i])) {
+      while (i < len && /[a-zA-Z_0-9.-]/.test(source[i])) {
         word += source[i]
         i++
       }

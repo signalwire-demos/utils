@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import CodeEditor from '../../components/shared/CodeEditor'
 import CopyButton from '../../components/shared/CopyButton'
 import ToggleGroup from '../../components/shared/ToggleGroup'

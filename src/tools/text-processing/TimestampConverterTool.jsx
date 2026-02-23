@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import CopyButton from '../../components/shared/CopyButton'
 
 const inputStyle = 'w-full bg-elevated border border-border-subtle rounded-lg px-3 py-2 text-[13px] text-text-primary placeholder:text-text-tertiary focus:outline-none focus:border-accent transition-colors duration-150'
@@ -46,7 +46,7 @@ export default function TimestampConverterTool() {
   const [timeInput, setTimeInput] = useState('')
   const [dateResult, setDateResult] = useState(null)
 
-  const [currentTs, setCurrentTs] = useState(Math.floor(Date.now() / 1000))
+  const [currentTs, setCurrentTs] = useState(() => Math.floor(Date.now() / 1000))
 
   // Live current timestamp
   useEffect(() => {

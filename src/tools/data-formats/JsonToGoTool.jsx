@@ -24,7 +24,7 @@ function toPascalCase(str) {
     .join('')
 }
 
-function toSnakeCase(str) {
+function _toSnakeCase(str) {
   return str
     .replace(/([A-Z])/g, '_$1')
     .replace(/^_/, '')

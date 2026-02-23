@@ -1,7 +1,5 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import CodeEditor from '../../components/shared/CodeEditor'
-
-const inputStyle = 'w-full bg-elevated border border-border-subtle rounded-lg px-3 py-2 text-[13px] text-text-primary placeholder:text-text-tertiary focus:outline-none focus:border-accent transition-colors duration-150'
 
 export default function WhitespaceVisualizerTool() {
   const [input, setInput] = useState('')
